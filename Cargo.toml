@@ -12,7 +12,7 @@
 [package]
 edition = "2024"
 rust-version = "1.90"
-name = "rsezsp"
+name = "zigbee2mqtt-rs-ezsp"
 version = "0.2.0"
 authors = ["Li Zhou <ervingzhou@gmail.com>"]
 build = false
