@@ -12,6 +12,18 @@ project "implemented" and "seen to work on a device" are different claims.
 [Keep a Changelog]: https://keepachangelog.com/en/1.1.0/
 [Semantic Versioning]: https://semver.org/spec/v2.0.0.html
 
+## [0.2.1]
+
+### Added
+
+- `Ncp::wait_readable`: a cancel-safe wait for the NCP to send something. It
+  only reads and keeps the bytes for the next `poll` / `command`, so it can sit
+  in a `select!` next to the caller's own work; `poll(Duration::ZERO)` then
+  processes what it read. Replaces polling with a short timeout, which woke an
+  idle host many times a second. `poll` and `command` are unchanged, except
+  that they process bytes read by `wait_readable` first. Covered by
+  `tests/wait_readable.rs`; **not yet verified on hardware.**
+
 ## [0.2.0]
 
 EZSP 14 support, from captures on `EmberZNet` 8.0.2 (stack version `0x8020`).
